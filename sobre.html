@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Sobre Nós - Imobiliária Realista</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Biblioteca de ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="natal-decor"></div>
+
+  <header>
+  <h1> Imobiliária Realista </h1>
+  <p>A rede onde o prometido é garantido</p>
+  <div class="header-icons">
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/351912345678" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</header>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="imoveis.html">Imóveis</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+
+  <!-- Som ambiente oculto com botão -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+  <button id="sound-toggle" onclick="toggleMusic()" aria-label="Som">🔊</button>
+
+  <!-- Hero com imagem de fundo -->
+  <section class="hero">
+    <img src="imagens/vert3.jpg" alt="Imagem de fundo Imobiliária Realista">
+    <div class="hero-text">
+      <h2>Sobre Nós</h2>
+    </div>
+  </section>
+
+  <!-- Secção Sobre Nós -->
+  <section class="about">
+    <div class="about-box">
+      <h2>Quem Somos</h2>
+      <p>A <strong>Imobiliária Realista</strong> nasceu em Lisboa em 2005 com a missão de aproximar pessoas das suas casas de sonho. Crescemos com base em confiança, transparência e dedicação ao cliente.</p>
+    </div>
+
+    <div class="about-box">
+      <h2>A Nossa Equipa</h2>
+      <p>Com uma equipa apaixonada pelo setor imobiliário, oferecemos acompanhamento personalizado em todas as etapas: desde a procura até à concretização da compra ou arrendamento.</p>
+    </div>
+
+    <div class="about-box">
+      <h2>Valores</h2>
+      <ul class="valores-list">
+        <li><i class="fa-solid fa-handshake"></i> <strong>Confiança</strong></li>
+        <li><i class="fa-solid fa-scale-balanced"></i> <strong>Transparência</strong></li>
+        <li><i class="fa-solid fa-users"></i> <strong>Dedicação ao Cliente</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Curso Técnico de Informática e Sistemas - Marisa Sousa</p>
+    <p>Direitos reservados © Imobiliária Realista</p>
+  </footer>
+
+  <script>
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const button = document.getElementById("sound-toggle");
+      if (audio.paused) {
+        audio.play();
+        button.textContent = "🔊";
+      } else {
+        audio.pause();
+        button.textContent = "🔇";
+      }
+    }
+  </script>
+</body>
+</html>

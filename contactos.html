@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Contactos - Imobiliária Realista</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="natal-decor"></div>
+
+  <header>
+  <h1> Imobiliária Realista </h1>
+  <p>A rede onde o prometido é garantido</p>
+  <div class="header-icons">
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/351912345678" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</header>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="imoveis.html">Imóveis</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+
+  <!-- Som ambiente oculto com botão -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+  <button id="sound-toggle" onclick="toggleMusic()" aria-label="Som">🔊</button>
+
+  <!-- Hero com imagem de fundo -->
+  <section class="hero">
+    <img src="imagens/vert3.jpg" alt="Imagem de fundo Imobiliária Realista">
+    <div class="hero-text">
+      <h2>Fale Connosco</h2>
+    </div>
+  </section>
+
+  <!-- Secção de contacto com caixas lado a lado -->
+  <section class="contact-duo">
+    <div class="contact-box">
+      <h3><i class="fa-solid fa-address-book"></i> Contacte-nos</h3>
+      <p><i class="fa-solid fa-phone"></i> +351 912 345 678</p>
+      <p><i class="fa-solid fa-envelope"></i> geral@imobiliariarealista.pt</p>
+      <p><i class="fa-solid fa-location-dot"></i> Rua da Flor, Lisboa</p>
+
+      <h3><i class="fa-regular fa-clock"></i> Horário de Funcionamento</h3>
+      <p><strong>Segunda a Sexta:</strong> 09h00 – 19h00</p>
+      <p><strong>Sábado:</strong> Encerrado</p>
+      <p><strong>Domingo:</strong> Encerrado</p>
+    </div>
+
+    <div class="map-box">
+      <h3><i class="fa-solid fa-map-location-dot"></i> Localização</h3>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d99451.59721604352!2d-9.44300918114736!3d38.83561172728337!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1ed09be5d23323%3A0x400ebbde4903720!2sSintra!5e0!3m2!1spt-PT!2spt!4v1764935064900!5m2!1spt-PT!2spt" 
+              width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Curso Técnico de Informática e Sistemas - Marisa Sousa</p>
+    <p>Direitos reservados © Imobiliária Realista</p>
+  </footer>
+
+  <script>
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const button = document.getElementById("sound-toggle");
+      if (audio.paused) {
+        audio.play();
+        button.textContent = "🔊";
+      } else {
+        audio.pause();
+        button.textContent = "🔇";
+      }
+    }
+  </script>
+</body>
+</html>

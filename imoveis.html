@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Imóveis - Imobiliária Realista</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="natal-decor"></div>
+
+ <header>
+  <h1> Imobiliária Realista </h1>
+  <p>A rede onde o prometido é garantido</p>
+  <div class="header-icons">
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/351912345678" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</header>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="imoveis.html">Imóveis</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+
+  <!-- Som ambiente oculto com botão -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+  <button id="sound-toggle" onclick="toggleMusic()" aria-label="Som">🔊</button>
+
+  <!-- Filtros -->
+  <section class="filters">
+    <select id="sortOrder">
+      <option value="">Ordenar por</option>
+      <option value="lowest">Preço mais baixo</option>
+      <option value="highest">Preço mais alto</option>
+    </select>
+    <input type="text" id="searchHouse" placeholder="Pesquisar imóvel...">
+  </section>
+
+  <!-- Lista de imóveis -->
+  <section class="products" id="houseList"></section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Curso Técnico de Informática e Sistemas - Marisa Sousa</p>
+    <p>Direitos reservados © Imobiliária Realista</p>
+  </footer>
+
+  <script>
+   const houses = [
+  { name: "Casa Moderna", price: 250000, img: "imagens/popular1.jpg", desc: "Design contemporâneo, 3 quartos, jardim privativo." },
+  { name: "Casa de Campo", price: 180000, img: "imagens/popular2.jpg", desc: "Ambiente tranquilo, 2 quartos, rodeada pela natureza." },
+  { name: "Apartamento Central", price: 320000, img: "imagens/popular3.jpg", desc: "Localização privilegiada, 2 quartos, perto de serviços." },
+  { name: "Moradia Luxuosa", price: 450000, img: "imagens/popular4.jpg", desc: "Piscina, 4 quartos, acabamentos premium." },
+  { name: "Apartamento Familiar", price: 380000, img: "imagens/popular5.jpg", desc: "Varanda ampla, ideal para famílias." },
+  { name: "Casa Tradicional", price: 200000, img: "imagens/casa6.jpg", desc: "Estilo clássico português, 3 quartos e quintal." },
+  { name: "Casa Urbana", price: 270000, img: "imagens/casa7.jpg", desc: "Localização central, design moderno e funcional." }
+];
+
+    const list = document.getElementById("houseList");
+    const sortOrder = document.getElementById("sortOrder");
+    const search = document.getElementById("searchHouse");
+
+    function render(items) {
+      list.innerHTML = items.map(h => `
+        <div class="card">
+          <img src="${h.img}" alt="${h.name}">
+          <h3>${h.name}</h3>
+          <p>${h.desc}</p>
+          <p class="price">${h.price.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}</p>
+          <a href="contactos.html" class="contact-btn">Contactar</a>
+        </div>
+      `).join("");
+    }
+
+    function update() {
+      let filtered = houses.filter(h =>
+        h.name.toLowerCase().includes(search.value.toLowerCase())
+      );
+      if (sortOrder.value === "lowest") filtered.sort((a, b) => a.price - b.price);
+      else if (sortOrder.value === "highest") filtered.sort((a, b) => b.price - a.price);
+      render(filtered);
+    }
+
+    sortOrder.onchange = update;
+    search.oninput = update;
+    render(houses);
+
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const button = document.getElementById("sound-toggle");
+      if (audio.paused) {
+        audio.play();
+        button.textContent = "🔊";
+      } else {
+        audio.pause();
+        button.textContent = "🔇";
+      }
+    }
+  </script>
+</body>
+</html>

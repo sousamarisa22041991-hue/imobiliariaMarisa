@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Imobiliária Realista - Início</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Biblioteca de ícones (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="natal-decor"></div>
+
+  <header>
+  <h1> Imobiliária Realista </h1>
+  <p>A rede onde o prometido é garantido</p>
+  <div class="header-icons">
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/351912345678" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</header>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="imoveis.html">Imóveis</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+
+  <!-- Som ambiente oculto -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+  <button id="sound-toggle" onclick="toggleMusic()" aria-label="Som">🔊</button>
+
+  <!-- Hero com imagem vert3.jpg -->
+  <section class="hero">
+    <img src="imagens/vert3.jpg" alt="Imagem de fundo Imobiliária Realista">
+    <div class="hero-text">
+      <h2>Que imóvel procura?</h2>
+      <input type="text" id="searchInput" placeholder="Escreva como pensa...">
+      <button onclick="searchImovel()">Pesquisar</button>
+    </div>
+  </section>
+
+  <!-- Promoções com ícones -->
+  <section class="promo">
+    <div class="promo-card">
+      <i class="fa-solid fa-shield-halved fa-2x"></i>
+      <h3>Garantia Realista</h3>
+      <p>Casas protegidas com garantia de reparações até 24 meses após compra.</p>
+    </div>
+    <div class="promo-card">
+      <i class="fa-solid fa-house-chimney fa-2x"></i>
+      <h3>Casa Nova</h3>
+      <p>Empreendimentos modernos para quem procura uma casa a estrear.</p>
+    </div>
+    <div class="promo-card">
+      <i class="fa-solid fa-key fa-2x"></i>
+      <h3>Primeira Casa</h3>
+      <p>Opções ideais para jovens até 35 anos com benefícios exclusivos.</p>
+    </div>
+  </section>
+
+  <!-- Botão flutuante WhatsApp -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/351912345678" target="_blank" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <footer>
+    <p>Curso Técnico de Informática e Sistemas - Marisa Sousa</p>
+    <p>Direitos reservados © Imobiliária Realista</p>
+  </footer>
+
+  <script>
+    function searchImovel() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      if (query === "") {
+        alert("Por favor escreva o que procura.");
+        return;
+      }
+      window.location.href = "imoveis.html?search=" + encodeURIComponent(query);
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const button = document.getElementById("sound-toggle");
+      if (audio.paused) {
+        audio.play();
+        button.textContent = "🔊";
+      } else {
+        audio.pause();
+        button.textContent = "🔇";
+      }
+    }
+  </script>
+</body>
+</html>
